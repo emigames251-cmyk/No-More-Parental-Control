@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Access</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #10131b;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background 0.4s;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px;
+    text-align: center;
+    background: rgba(10, 12, 18, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 15px;
+}
+
+h1 {
+    color: white;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8492a6;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.leave {
+    background: #d32f3f;
+    color: white;
+}
+
+.leave:hover {
+    background: #ff4052;
+    transform: scale(1.03);
+}
+
+.phone {
+    background: #87cefa;
+    color: #102435;
+}
+
+.phone:hover {
+    background: #b0e5ff;
+    transform: scale(1.03);
+}
+
+.settings {
+    margin-top: 30px;
+    border-top: 1px solid #343b4b;
+    padding-top: 20px;
+}
+
+.settings p {
+    color: #aab5c7;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #454d5d;
+    background: #1c2330;
+    color: white;
+    outline: none;
+}
+
+.apply {
+    background: #343e50;
+    color: white;
+    font-size: 12px;
+}
+
+.status {
+    margin-top: 20px;
+    color: #8492a6;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SYSTEM ACCESS</h1>
+    <p class="subtitle">CONNECTION INTERFACE</p>
+
+    <button class="leave" onclick="leave()">
+        LEAVE
+    </button>
+
+    <button class="phone" onclick="accessPhone()">
+        ACCESS TO PHONE
+    </button>
+
+    <div class="settings">
+        <p>BACKGROUND IMAGE URL</p>
+
+        <input
+            type="text"
+            id="backgroundURL"
+            placeholder="https://example.com/image.jpg"
+        >
+
+        <button class="apply" onclick="changeBackground()">
+            APPLY BACKGROUND
+        </button>
+    </div>
+
+    <p class="status" id="status">
+        SYSTEM STATUS : WAITING
+    </p>
+
+</div>
+
+<script>
+
+function leave() {
+    document.getElementById("status").textContent =
+        "SESSION ENDED";
+    // Interface uniquement : aucune redirection.
+}
+
+function accessPhone() {
+    document.getElementById("status").textContent =
+        "PHONE ACCESS NOT CONFIGURED";
+    // Aucun accès au téléphone n'est effectué.
+}
+
+function changeBackground() {
+    const url = document.getElementById("backgroundURL").value;
+
+    if (url.trim() === "") {
+        alert("Please enter an image URL.");
+        return;
+    }
+
+    document.body.style.backgroundImage =
+        `url("${url.replace(/["\\]/g, "")}")`;
+
+    document.getElementById("status").textContent =
+        "BACKGROUND UPDATED";
+}
+
+</script>
+
+</body>
+</html>
