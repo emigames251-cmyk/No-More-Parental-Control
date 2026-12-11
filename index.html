@@ -617,20 +617,27 @@ function closePhone() {
 
 /* PHANTOM SIMULATION */
 
+
+/* PHANTOM CORE */
+
 let phantomTimer = null;
+let phantomClockTimer = null;
 let phantomStep = 0;
+let phantomSeconds = 0;
 
 const phantomMessages = [
-    "[PHANTOM] Initializing simulation...",
-    "[SYSTEM] Loading fictional modules...",
-    "[SCAN] Simulating system analysis...",
-    "[WARNING] Simulated threat detected!",
-    "[PHANTOM] Generating fictional file records...",
-    "[NETWORK] Simulating connection...",
-    "[CORE] Running visual corruption sequence...",
-    "[ALERT] Simulation reaching critical stage...",
-    "[PHANTOM] Deployment sequence complete.",
-    "[SYSTEM] No actual changes were made."
+    "[CORE] Initializing PHANTOM environment...",
+    "[SYSTEM] Loading internal modules...",
+    "[SCAN] Reading simulated directory...",
+    "[WARNING] Unusual process detected.",
+    "[CORE] Reconstructing virtual file index...",
+    "[NETWORK] Establishing simulated connection...",
+    "[ERROR] Core response delayed.",
+    "[SYSTEM] Integrity level decreasing...",
+    "[CORE] Running diagnostic sequence...",
+    "[WARNING] Multiple anomalies detected.",
+    "[SYSTEM] Diagnostic sequence completed.",
+    "[CORE] Environment locked."
 ];
 
 function openPhantom() {
@@ -642,6 +649,7 @@ function openPhantom() {
 
 function deployPhantom() {
     clearInterval(phantomTimer);
+    clearInterval(phantomClockTimer);
 
     const terminal =
         document.getElementById("phantom-terminal");
@@ -652,17 +660,55 @@ function deployPhantom() {
     const percent =
         document.getElementById("phantom-percent");
 
-    terminal.textContent = "PHANTOM TERMINAL v1.0\n\n";
+    const status =
+        document.getElementById("p-status");
+
+    const integrity =
+        document.getElementById("p-integrity");
+
+    const network =
+        document.getElementById("p-network");
+
+    const finalMessage =
+        document.getElementById("phantom-final");
+
+    terminal.textContent = "";
     progress.style.width = "0%";
     percent.textContent = "0%";
+    status.textContent = "INITIALIZING";
+    integrity.textContent = "100%";
+    network.textContent = "CONNECTED";
+    finalMessage.textContent = "";
 
     phantomStep = 0;
+    phantomSeconds = 0;
 
-    phantomTimer = setInterval(function() {
+    phantomClockTimer = setInterval(() => {
+        phantomSeconds++;
+
+        const minutes = String(
+            Math.floor(phantomSeconds / 60)
+        ).padStart(2, "0");
+
+        const seconds = String(
+            phantomSeconds % 60
+        ).padStart(2, "0");
+
+        document.getElementById("phantom-clock")
+            .textContent = "00:" + minutes + ":" + seconds;
+    }, 1000);
+
+    phantomTimer = setInterval(() => {
 
         if (phantomStep >= phantomMessages.length) {
             clearInterval(phantomTimer);
             phantomTimer = null;
+
+            status.textContent = "LOCKED";
+            integrity.textContent = "0%";
+            network.textContent = "UNSTABLE";
+            finalMessage.textContent = "ACCESS RESTRICTED";
+
             return;
         }
 
@@ -678,22 +724,34 @@ function deployPhantom() {
         progress.style.width = value + "%";
         percent.textContent = value + "%";
 
+        integrity.textContent =
+            Math.max(0, 100 - value) + "%";
+
+        if (value >= 60) {
+            status.textContent = "UNSTABLE";
+        }
+
+        if (value >= 80) {
+            network.textContent = "UNSTABLE";
+        }
+
         terminal.scrollTop = terminal.scrollHeight;
 
-    }, 1100);
+    }, 1400);
 }
 
 function abortPhantom() {
     clearInterval(phantomTimer);
+    clearInterval(phantomClockTimer);
+
     phantomTimer = null;
+    phantomClockTimer = null;
 
-    const terminal =
-        document.getElementById("phantom-terminal");
+    document.getElementById("p-status").textContent =
+        "ABORTED";
 
-    if (terminal) {
-        terminal.textContent +=
-            "\n[PHANTOM] Simulation aborted by user.\n";
-    }
+    document.getElementById("phantom-final").textContent =
+        "PROCESS TERMINATED";
 }
 
 function closePhantom() {
@@ -702,6 +760,7 @@ function closePhantom() {
     document.getElementById("phantom-screen")
         .classList.remove("active");
 }
+
 
 /* START */
 
