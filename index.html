@@ -399,6 +399,25 @@ h1 {
 }
 
 
+#phantom-final {
+    color: #ff263e;
+    text-align: center;
+    font-size: clamp(30px, 7vw, 65px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-top: 35px;
+    text-shadow: 0 0 10px #ff263e, 0 0 35px #ff263e;
+    animation: hackedGlitch .25s infinite;
+}
+
+@keyframes hackedGlitch {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(3px); }
+    50% { transform: translateX(-3px); }
+    75% { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
 </style>
 </head>
 
