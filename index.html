@@ -428,33 +428,95 @@ function closeSettings() {
     document.getElementById("settingsPage").style.display = "none";
 }
 
-function saveSettings() {
-    const name = document.getElementById("nameInput").value.trim();
-    const background = document.getElementById("backgroundInput").value.trim();
-    const enabled = document.getElementById("soundInput").checked;
 
-    if (background && !/^https?:\/\//i.test(background)) {
-        alert("Please enter a valid HTTP or HTTPS image URL.");
-        return;
+function applyBackground(url) {
+    return new Promise((resolve, reject) => {
+        if (!url) {
+            document.body.style.backgroundImage = "none";
+            resolve();
+            return;
+        }
+
+        let parsed;
+
+        try {
+            parsed = new URL(url);
+        } catch {
+            reject("Invalid image URL.");
+            return;
+        }
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            reject("Only HTTP and HTTPS image links are accepted.");
+            return;
+        }
+
+        const image = new Image();
+
+        image.onload = () => {
+            document.body.style.backgroundImage =
+                `url(${JSON.stringify(url)})`;
+
+            resolve();
+        };
+
+        image.onerror = () => {
+            reject("Image could not be loaded. Check your URL.");
+        };
+
+        image.src = url;
+    });
+}
+
+async function saveSettings() {
+    const name =
+        document.getElementById("nameInput").value.trim();
+
+    const background =
+        document.getElementById("backgroundInput").value.trim();
+
+    const enabled =
+        document.getElementById("soundInput").checked;
+
+    try {
+        await applyBackground(background);
+
+        localStorage.setItem(
+            "systemName", name || "SYSTEM ACCESS"
+        );
+
+        localStorage.setItem(
+            "systemBackground", background
+        );
+
+        localStorage.setItem(
+            "systemSound", enabled ? "true" : ""
+        );
+
+        loadSettings();
+
+        document.getElementById("status").textContent =
+            "SETTINGS SAVED SUCCESSFULLY";
+
+        closeSettings();
+        sound(750);
+
+    } catch (error) {
+        alert(error);
+        document.getElementById("status").textContent =
+            "BACKGROUND ERROR";
     }
-
-    localStorage.setItem("systemName", name || "SYSTEM ACCESS");
-    localStorage.setItem("systemBackground", background);
-    localStorage.setItem("systemSound", enabled ? "true" : "");
-
-    loadSettings();
-
-    document.getElementById("status").textContent =
-        "SETTINGS SAVED";
-
-    closeSettings();
-    sound(750);
 }
 
 function loadSettings() {
-    const name = localStorage.getItem("systemName") || "SYSTEM ACCESS";
-    const background = localStorage.getItem("systemBackground") || "";
-    const enabled = localStorage.getItem("systemSound") === "true";
+    const name =
+        localStorage.getItem("systemName") || "SYSTEM ACCESS";
+
+    const background =
+        localStorage.getItem("systemBackground") || "";
+
+    const enabled =
+        localStorage.getItem("systemSound") === "true";
 
     document.getElementById("appTitle").textContent = name;
     document.title = name;
@@ -463,9 +525,116 @@ function loadSettings() {
     document.getElementById("backgroundInput").value = background;
     document.getElementById("soundInput").checked = enabled;
 
-    document.body.style.backgroundImage = background
-        ? `url("${background.replace(/["\\]/g, "")}")`
-        : "none";
+    applyBackground(background).catch(error => {
+        console.error(error);
+        document.getElementById("status").textContent =
+            "BACKGROUND COULD NOT LOAD";
+    });
+}
+
+
+
+function applyBackground(url) {
+    return new Promise((resolve, reject) => {
+        if (!url) {
+            document.body.style.backgroundImage = "none";
+            resolve();
+            return;
+        }
+
+        let parsed;
+
+        try {
+            parsed = new URL(url);
+        } catch {
+            reject("Invalid image URL.");
+            return;
+        }
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            reject("Only HTTP and HTTPS image links are accepted.");
+            return;
+        }
+
+        const image = new Image();
+
+        image.onload = () => {
+            document.body.style.backgroundImage =
+                `url(${JSON.stringify(url)})`;
+
+            resolve();
+        };
+
+        image.onerror = () => {
+            reject("Image could not be loaded. Check your URL.");
+        };
+
+        image.src = url;
+    });
+}
+
+async function saveSettings() {
+    const name =
+        document.getElementById("nameInput").value.trim();
+
+    const background =
+        document.getElementById("backgroundInput").value.trim();
+
+    const enabled =
+        document.getElementById("soundInput").checked;
+
+    try {
+        await applyBackground(background);
+
+        localStorage.setItem(
+            "systemName", name || "SYSTEM ACCESS"
+        );
+
+        localStorage.setItem(
+            "systemBackground", background
+        );
+
+        localStorage.setItem(
+            "systemSound", enabled ? "true" : ""
+        );
+
+        loadSettings();
+
+        document.getElementById("status").textContent =
+            "SETTINGS SAVED SUCCESSFULLY";
+
+        closeSettings();
+        sound(750);
+
+    } catch (error) {
+        alert(error);
+        document.getElementById("status").textContent =
+            "BACKGROUND ERROR";
+    }
+}
+
+function loadSettings() {
+    const name =
+        localStorage.getItem("systemName") || "SYSTEM ACCESS";
+
+    const background =
+        localStorage.getItem("systemBackground") || "";
+
+    const enabled =
+        localStorage.getItem("systemSound") === "true";
+
+    document.getElementById("appTitle").textContent = name;
+    document.title = name;
+
+    document.getElementById("nameInput").value = name;
+    document.getElementById("backgroundInput").value = background;
+    document.getElementById("soundInput").checked = enabled;
+
+    applyBackground(background).catch(error => {
+        console.error(error);
+        document.getElementById("status").textContent =
+            "BACKGROUND COULD NOT LOAD";
+    });
 }
 
 function resetSettings() {
