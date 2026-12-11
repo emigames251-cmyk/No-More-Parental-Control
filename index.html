@@ -218,55 +218,126 @@ h1 {
     inset: 0;
     z-index: 20;
     overflow-y: auto;
-    background:
-        radial-gradient(ellipse at center, #10243b 0%, #030711 75%);
-    color: #73c5ff;
-    font-family: monospace;
     padding: 30px;
+    background:
+        radial-gradient(ellipse at center, #101c30 0%, #03050a 75%);
+    color: #76caff;
+    font-family: monospace;
 }
 
 #phantom-screen.active {
     display: block;
+    animation: phantomFade .5s ease;
 }
 
-.phantom-header {
-    max-width: 900px;
-    margin: 30px auto;
-    border-bottom: 1px solid #24517a;
-    padding-bottom: 18px;
+@keyframes phantomFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-.phantom-header h2 {
-    font-size: 32px;
-    letter-spacing: 6px;
-    text-shadow: 0 0 15px #168de0;
+.phantom-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #24415e;
+    padding-bottom: 15px;
+    letter-spacing: 3px;
 }
 
-.phantom-tag {
-    color: #ff626f;
+.phantom-warning {
+    color: #ff414d;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-top: 45px;
+    animation: warningBlink 1s infinite;
+}
+
+@keyframes warningBlink {
+    50% { opacity: .25; }
+}
+
+.phantom-title {
+    font-size: clamp(45px, 10vw, 90px);
+    letter-spacing: 12px;
+    margin: 15px 0 0;
+    color: #e9f6ff;
+    text-shadow: 0 0 20px #168de0;
+    animation: phantomGlitch 4s infinite;
+}
+
+@keyframes phantomGlitch {
+    0%, 90%, 100% { transform: none; }
+    92% { transform: translateX(3px); }
+    94% { transform: translateX(-3px); }
+}
+
+.phantom-subtitle {
+    color: #507b9f;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.phantom-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.phantom-info div {
+    padding: 17px;
+    background: #0c1826;
+    border: 1px solid #1e405e;
+    font-size: 10px;
+    color: #688eae;
+}
+
+.phantom-info span {
+    display: block;
+    margin-top: 10px;
+    color: #73caff;
+    font-size: 12px;
+}
+
+#p-integrity {
+    color: #ff5965 !important;
+}
+
+.phantom-terminal {
+    min-height: 270px;
+    background: #02050a;
+    border: 1px solid #194a70;
+    padding: 20px;
+    box-shadow: 0 0 25px #0878c822;
+}
+
+.terminal-heading {
+    color: #4b8dbd;
+    border-bottom: 1px solid #17334d;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
     font-size: 11px;
     letter-spacing: 3px;
 }
 
 #phantom-terminal {
-    max-width: 900px;
-    min-height: 270px;
-    margin: auto;
-    padding: 20px;
-    background: #020711;
-    border: 1px solid #174b75;
-    box-shadow: 0 0 25px #0878c822;
     white-space: pre-wrap;
-    line-height: 1.8;
     overflow-wrap: anywhere;
-    font-size: 13px;
+    line-height: 1.9;
+    font-size: 12px;
 }
 
-.progress-container {
-    max-width: 900px;
-    margin: 25px auto 10px;
-    height: 9px;
+.terminal-cursor {
+    animation: cursorBlink .8s infinite;
+}
+
+@keyframes cursorBlink {
+    50% { opacity: 0; }
+}
+
+.phantom-progress {
+    height: 7px;
     background: #14283c;
+    margin-top: 25px;
 }
 
 #phantom-progress {
@@ -278,24 +349,32 @@ h1 {
 }
 
 #phantom-percent {
-    max-width: 900px;
-    margin: 10px auto;
     text-align: right;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+#phantom-final {
+    color: #ff414d;
+    text-align: center;
+    font-size: 23px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+    min-height: 30px;
 }
 
 .phantom-controls {
-    max-width: 900px;
-    margin: 30px auto;
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
 }
 
 .phantom-controls button {
-    padding: 14px 22px;
-    background: #075b9c;
-    border: 1px solid #36aaff;
-    color: white;
+    background: #0b3150;
+    color: #8ed4ff;
+    border: 1px solid #287bb5;
+    padding: 13px 22px;
     letter-spacing: 2px;
 }
 
@@ -305,27 +384,21 @@ h1 {
     color: #ff8490;
 }
 
-.phantom-disclaimer {
-    max-width: 900px;
-    margin: 20px auto;
-    color: #617f9d;
+.phantom-footer {
+    color: #405d78;
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 45px;
 }
 
 @media (max-width: 550px) {
-    #main-interface {
-        padding: 20px;
-    }
-
-    .actions {
+    .phantom-info {
         grid-template-columns: 1fr;
     }
-
-    .phantom-button {
-        grid-column: auto;
-    }
 }
+
+
 </style>
 </head>
 
