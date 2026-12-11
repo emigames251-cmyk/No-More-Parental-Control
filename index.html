@@ -406,6 +406,12 @@ window.addEventListener("load", () => {
 
 function leave() {
     window.close();
+
+    setTimeout(() => {
+        if (!window.closed) {
+            document.body.innerHTML = "";
+        }
+    }, 300);
 }
 
 function accessPhone() {
