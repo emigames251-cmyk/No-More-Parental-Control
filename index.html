@@ -20,6 +20,128 @@
     box-sizing: border-box;
 }
 
+<style>
+#phantom-launch {
+  background: #0878c8;
+  color: white;
+  border: 1px solid #48baff;
+  padding: 15px 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #0878c888;
+}
+#phantom-launch:hover {
+  background: #159cff;
+  box-shadow: 0 0 30px #159cff;
+}
+#phantom-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #030812;
+  color: #69bfff;
+  font-family: monospace;
+  padding: 30px;
+  overflow: auto;
+}
+#phantom-screen.active { display: block; }
+#phantom-output {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#phantom-progress {
+  height: 8px;
+  background: #14283c;
+  margin-top: 20px;
+}
+#phantom-bar {
+  width: 0%;
+  height: 100%;
+  background: #168de0;
+  box-shadow: 0 0 12px #168de0;
+}
+#phantom-close {
+  margin-top: 25px;
+  padding: 12px 22px;
+  background: transparent;
+  border: 1px solid #168de0;
+  color: #69bfff;
+  cursor: pointer;
+}
+</style>
+
+<button id="phantom-launch" onclick="deployPhantom()">
+  DEPLOY VIRUS
+</button>
+
+<div id="phantom-screen">
+  <h1>PHANTOM.exe</h1>
+  <p>FICTIONAL VIRUS SIMULATION</p>
+  <hr>
+  <div id="phantom-output"></div>
+  <div id="phantom-progress">
+    <div id="phantom-bar"></div>
+  </div>
+  <p id="phantom-percent">0%</p>
+  <button id="phantom-close" onclick="closePhantom()">
+    ABORT / CLOSE
+  </button>
+</div>
+
+<script>
+let phantomTimer;
+
+function deployPhantom() {
+  const screen = document.getElementById("phantom-screen");
+  const output = document.getElementById("phantom-output");
+  const bar = document.getElementById("phantom-bar");
+  const percent = document.getElementById("phantom-percent");
+
+  clearInterval(phantomTimer);
+  screen.classList.add("active");
+  output.textContent = "";
+  bar.style.width = "0%";
+  percent.textContent = "0%";
+
+  const messages = [
+    "[PHANTOM] Initializing simulation...",
+    "[SYSTEM] Loading fictional modules...",
+    "[SCAN] Simulating system analysis...",
+    "[WARNING] Simulated threat detected!",
+    "[PHANTOM] Generating fake encrypted files...",
+    "[NETWORK] Simulating connection...",
+    "[CORE] Running visual corruption sequence...",
+    "[ALERT] Simulation reaching critical stage...",
+    "[PHANTOM] Deployment sequence complete.",
+    "[SYSTEM] No actual changes were made."
+  ];
+
+  let step = 0;
+
+  phantomTimer = setInterval(() => {
+    if (step >= messages.length) {
+      clearInterval(phantomTimer);
+      return;
+    }
+
+    output.textContent += messages[step] + "\n";
+    step++;
+    const value = Math.round(step / messages.length * 100);
+    bar.style.width = value + "%";
+    percent.textContent = value + "%";
+  }, 1100);
+}
+
+function closePhantom() {
+  clearInterval(phantomTimer);
+  document.getElementById("phantom-screen")
+    .classList.remove("active");
+}
+</script>
+
 body {
     min-height: 100vh;
     display: flex;
