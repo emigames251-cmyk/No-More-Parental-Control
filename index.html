@@ -726,7 +726,10 @@ function deployPhantom() {
             status.textContent = "LOCKED";
             integrity.textContent = "0%";
             network.textContent = "UNSTABLE";
-            finalMessage.textContent = "ACCESS RESTRICTED";
+            finalMessage.innerHTML =
+    "YOU GOT HACKED!<br>" +
+    "<span style='font-size:20px;color:#ff6574'>" +
+    "SYSTEM COMPROMISED</span>";
 
             return;
         }
