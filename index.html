@@ -1,166 +1,36 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SYSTEM ACCESS</title>
 
 <style>
-:root {
-    --red: #d32f3f;
-    --blue: #87cefa;
-    --panel: rgba(10,13,20,.91);
-    --text: #f3f5fa;
-}
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-<style>
-#phantom-launch {
-  background: #0878c8;
-  color: white;
-  border: 1px solid #48baff;
-  padding: 15px 28px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  cursor: pointer;
-  box-shadow: 0 0 18px #0878c888;
-}
-#phantom-launch:hover {
-  background: #159cff;
-  box-shadow: 0 0 30px #159cff;
-}
-#phantom-screen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #030812;
-  color: #69bfff;
-  font-family: monospace;
-  padding: 30px;
-  overflow: auto;
-}
-#phantom-screen.active { display: block; }
-#phantom-output {
-  white-space: pre-wrap;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-#phantom-progress {
-  height: 8px;
-  background: #14283c;
-  margin-top: 20px;
-}
-#phantom-bar {
-  width: 0%;
-  height: 100%;
-  background: #168de0;
-  box-shadow: 0 0 12px #168de0;
-}
-#phantom-close {
-  margin-top: 25px;
-  padding: 12px 22px;
-  background: transparent;
-  border: 1px solid #168de0;
-  color: #69bfff;
-  cursor: pointer;
-}
-</style>
-
-<button id="phantom-launch" onclick="deployPhantom()">
-  DEPLOY VIRUS
-</button>
-
-<div id="phantom-screen">
-  <h1>PHANTOM.exe</h1>
-  <p>FICTIONAL VIRUS SIMULATION</p>
-  <hr>
-  <div id="phantom-output"></div>
-  <div id="phantom-progress">
-    <div id="phantom-bar"></div>
-  </div>
-  <p id="phantom-percent">0%</p>
-  <button id="phantom-close" onclick="closePhantom()">
-    ABORT / CLOSE
-  </button>
-</div>
-
-<script>
-let phantomTimer;
-
-function deployPhantom() {
-  const screen = document.getElementById("phantom-screen");
-  const output = document.getElementById("phantom-output");
-  const bar = document.getElementById("phantom-bar");
-  const percent = document.getElementById("phantom-percent");
-
-  clearInterval(phantomTimer);
-  screen.classList.add("active");
-  output.textContent = "";
-  bar.style.width = "0%";
-  percent.textContent = "0%";
-
-  const messages = [
-    "[PHANTOM] Initializing simulation...",
-    "[SYSTEM] Loading fictional modules...",
-    "[SCAN] Simulating system analysis...",
-    "[WARNING] Simulated threat detected!",
-    "[PHANTOM] Generating fake encrypted files...",
-    "[NETWORK] Simulating connection...",
-    "[CORE] Running visual corruption sequence...",
-    "[ALERT] Simulation reaching critical stage...",
-    "[PHANTOM] Deployment sequence complete.",
-    "[SYSTEM] No actual changes were made."
-  ];
-
-  let step = 0;
-
-  phantomTimer = setInterval(() => {
-    if (step >= messages.length) {
-      clearInterval(phantomTimer);
-      return;
-    }
-
-    output.textContent += messages[step] + "\n";
-    step++;
-    const value = Math.round(step / messages.length * 100);
-    bar.style.width = value + "%";
-    percent.textContent = value + "%";
-  }, 1100);
-}
-
-function closePhantom() {
-  clearInterval(phantomTimer);
-  document.getElementById("phantom-screen")
-    .classList.remove("active");
-}
-</script>
-
 body {
+    margin: 0;
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    color: var(--text);
-    background: #10131b;
+    background: #080c15;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    overflow-x: hidden;
+    color: #e5f3ff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(3,5,10,.35);
+    background: rgba(3, 5, 10, .65);
     pointer-events: none;
 }
 
@@ -172,227 +42,288 @@ button {
     cursor: pointer;
 }
 
-.container {
+#main-interface {
     position: relative;
     z-index: 1;
-    width: min(90%, 450px);
-    padding: 40px;
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 17px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 15px 70px rgba(0,0,0,.4);
-    animation: appear .8s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-h1 {
-    text-align: center;
-    font-size: 30px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-
-.subtitle {
-    text-align: center;
-    margin: 12px 0 35px;
-    color: #8998ad;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.main-button {
     width: 100%;
-    padding: 17px;
-    margin: 9px 0;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 2px;
-    transition: .25s;
+    max-width: 760px;
+    background: rgba(9, 17, 30, .94);
+    border: 1px solid #24415e;
+    box-shadow: 0 0 35px #008cff22;
+    padding: 35px;
 }
 
-.main-button:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.15);
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #24415e;
+    padding-bottom: 18px;
 }
 
-.leave {
-    background: var(--red);
-    color: white;
-}
-
-.phone {
-    background: var(--blue);
-    color: #102435;
-}
-
-.settings-button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 13px;
-    background: transparent;
-    border: 1px solid #394457;
-    color: #c4cfdf;
-    border-radius: 7px;
-    transition: .2s;
-}
-
-.settings-button:hover {
-    background: #283447;
+.logo {
+    color: #58baff;
+    font-size: 13px;
+    letter-spacing: 4px;
 }
 
 .status {
-    margin-top: 25px;
-    text-align: center;
-    font-size: 10px;
-    color: #8998ad;
+    color: #58d99b;
+    font-size: 11px;
     letter-spacing: 2px;
-    min-height: 14px;
 }
 
-/* SETTINGS */
+h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    letter-spacing: 5px;
+    margin: 35px 0 8px;
+}
 
-.settings-page {
+.subtitle {
+    color: #7295b6;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #0e1b2b;
+    border: 1px solid #203c57;
+}
+
+.section h2 {
+    color: #72c4ff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.section p {
+    color: #92a9c1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.action-button {
+    padding: 16px 10px;
+    border: 1px solid #287bb5;
+    background: #102b45;
+    color: #8ed1ff;
+    letter-spacing: 1px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.action-button:hover {
+    background: #174b73;
+    box-shadow: 0 0 15px #008cff55;
+}
+
+.red-button {
+    border-color: #9c333b;
+    background: #32171d;
+    color: #ff777f;
+}
+
+.red-button:hover {
+    background: #62232c;
+}
+
+.phantom-button {
+    grid-column: 1 / -1;
+    background: #075b9c;
+    border-color: #36aaff;
+    color: white;
+    padding: 19px;
+    letter-spacing: 3px;
+    box-shadow: 0 0 15px #0878c844;
+}
+
+#settings {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #071321;
+    border: 1px solid #24415e;
+}
+
+#settings input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: #101f30;
+    border: 1px solid #31516d;
+    color: white;
+}
+
+#settings button {
+    padding: 11px 15px;
+    background: #0878c8;
+    color: white;
+    border: none;
+    margin-right: 8px;
+}
+
+.footer {
+    text-align: center;
+    color: #47627c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+/* PHONE SIMULATION */
+
+#phone-screen {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 5;
-    background: rgba(4,7,13,.97);
-    overflow-y: auto;
-    padding: 35px 15px;
+    z-index: 10;
+    background: #07101d;
+    padding: 35px;
 }
 
-.settings-content {
-    width: min(100%, 450px);
-    margin: 30px auto;
-    animation: appear .4s ease;
+#phone-screen h2 {
+    color: #65bfff;
 }
 
-.settings-content h2 {
-    letter-spacing: 3px;
-    margin-bottom: 25px;
+.phone-panel {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #0d1b2b;
+    border: 1px solid #24415e;
+    text-align: center;
 }
 
-.setting {
-    margin: 20px 0;
+.phone-panel p {
+    color: #91a9c1;
+    line-height: 1.6;
 }
 
-.setting label {
-    display: block;
-    font-size: 11px;
-    color: #91a1b7;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
+/* PHANTOM SIMULATION */
 
-.setting input {
-    width: 100%;
-    padding: 13px;
-    background: #171e2a;
-    border: 1px solid #3c4659;
-    color: white;
-    border-radius: 6px;
-    outline: none;
-}
-
-.setting input:focus {
-    border-color: var(--blue);
-}
-
-.setting input[type="checkbox"] {
-    width: auto;
-    accent-color: var(--blue);
-}
-
-.action {
-    width: 100%;
-    padding: 13px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 6px;
-    background: #344156;
-    color: white;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.back {
-    background: var(--red);
-}
-
-.reset {
-    background: #252d3b;
-}
-
-/* LOADING SCREEN */
-
-#loader {
+#phantom-screen {
+    display: none;
     position: fixed;
     inset: 0;
     z-index: 20;
-    background: #080b11;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: opacity .6s;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at center, #10243b 0%, #030711 75%);
+    color: #73c5ff;
+    font-family: monospace;
+    padding: 30px;
 }
 
-#loader h2 {
-    font-size: 22px;
+#phantom-screen.active {
+    display: block;
+}
+
+.phantom-header {
+    max-width: 900px;
+    margin: 30px auto;
+    border-bottom: 1px solid #24517a;
+    padding-bottom: 18px;
+}
+
+.phantom-header h2 {
+    font-size: 32px;
     letter-spacing: 6px;
-    margin-bottom: 30px;
+    text-shadow: 0 0 15px #168de0;
 }
 
-.loading-bar {
-    width: 200px;
-    height: 3px;
-    background: #222b3a;
-    overflow: hidden;
-}
-
-.loading-progress {
-    width: 0;
-    height: 100%;
-    background: var(--blue);
-    animation: load 1.5s ease forwards;
-}
-
-@keyframes load {
-    to { width: 100%; }
-}
-
-#loader p {
-    margin-top: 15px;
-    font-size: 10px;
+.phantom-tag {
+    color: #ff626f;
+    font-size: 11px;
     letter-spacing: 3px;
-    color: #8395ad;
 }
 
-.hidden {
-    opacity: 0;
-    pointer-events: none;
+#phantom-terminal {
+    max-width: 900px;
+    min-height: 270px;
+    margin: auto;
+    padding: 20px;
+    background: #020711;
+    border: 1px solid #174b75;
+    box-shadow: 0 0 25px #0878c822;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    font-size: 13px;
 }
 
-@media(max-width:480px) {
-    .container {
-        padding: 28px 22px;
+.progress-container {
+    max-width: 900px;
+    margin: 25px auto 10px;
+    height: 9px;
+    background: #14283c;
+}
+
+#phantom-progress {
+    width: 0%;
+    height: 100%;
+    background: #168de0;
+    box-shadow: 0 0 15px #168de0;
+    transition: width .4s;
+}
+
+#phantom-percent {
+    max-width: 900px;
+    margin: 10px auto;
+    text-align: right;
+}
+
+.phantom-controls {
+    max-width: 900px;
+    margin: 30px auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.phantom-controls button {
+    padding: 14px 22px;
+    background: #075b9c;
+    border: 1px solid #36aaff;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.phantom-controls .abort {
+    background: #35141c;
+    border-color: #a43845;
+    color: #ff8490;
+}
+
+.phantom-disclaimer {
+    max-width: 900px;
+    margin: 20px auto;
+    color: #617f9d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 550px) {
+    #main-interface {
+        padding: 20px;
     }
-    h1 {
-        font-size: 24px;
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .phantom-button {
+        grid-column: auto;
     }
 }
 </style>
@@ -400,382 +331,302 @@ h1 {
 
 <body>
 
-<!-- LOADING -->
-
-<div id="loader">
-    <h2>SYSTEM ACCESS</h2>
-    <div class="loading-bar">
-        <div class="loading-progress"></div>
-    </div>
-    <p>INITIALIZING SYSTEM...</p>
-</div>
-
 <!-- MAIN INTERFACE -->
 
-<main class="container" id="main">
+<main id="main-interface">
 
-    <h1 id="appTitle">SYSTEM ACCESS</h1>
-    <p class="subtitle">CONNECTION INTERFACE</p>
+    <div class="header">
+        <div class="logo">SYSTEM ACCESS</div>
+        <div class="status">● SYSTEM ONLINE</div>
+    </div>
 
-    <button class="main-button leave" onclick="leave()">
-        LEAVE
-    </button>
+    <h1>WELCOME BACK</h1>
+    <div class="subtitle">ADVANCED CONTROL INTERFACE</div>
 
-    <button class="main-button phone" onclick="accessPhone()">
-        ACCESS TO PHONE
-    </button>
+    <div class="section">
+        <h2>CONTROL PANEL</h2>
+        <p>Welcome to your personal system interface.</p>
 
-    <button class="settings-button" onclick="openSettings()">
-        ⚙ SETTINGS
-    </button>
+        <div class="actions">
 
-    <p class="status" id="status">
-        SYSTEM STATUS : WAITING
-    </p>
+            <button class="action-button"
+                onclick="openPhone()">
+                ACCESS TO PHONE
+            </button>
+
+            <button class="action-button"
+                onclick="openSettings()">
+                SETTINGS
+            </button>
+
+            <button class="action-button phantom-button"
+                onclick="openPhantom()">
+                DEPLOY VIRUS — PHANTOM
+            </button>
+
+            <button class="action-button red-button"
+                onclick="leave()">
+                LEAVE
+            </button>
+
+        </div>
+    </div>
+
+    <div id="settings">
+        <h2>BACKGROUND SETTINGS</h2>
+        <p>Enter a direct image URL:</p>
+
+        <input id="background-url"
+            type="url"
+            placeholder="https://example.com/image.jpg">
+
+        <button onclick="saveSettings()">SAVE</button>
+        <button onclick="resetBackground()">RESET</button>
+        <button onclick="closeSettings()">CLOSE</button>
+    </div>
+
+    <div class="footer">
+        SYSTEM ACCESS // PERSONAL INTERFACE
+    </div>
 
 </main>
 
-<!-- SETTINGS PAGE -->
+<!-- PHONE SIMULATION -->
 
-<section class="settings-page" id="settingsPage">
-    <div class="settings-content">
-
-        <h2>SYSTEM SETTINGS</h2>
-
-        <div class="setting">
-            <label>APPLICATION NAME</label>
-            <input id="nameInput" placeholder="SYSTEM ACCESS">
-        </div>
-
-        <div class="setting">
-            <label>BACKGROUND IMAGE URL</label>
-            <input id="backgroundInput"
-                   placeholder="https://example.com/image.jpg">
-        </div>
-
-        <div class="setting">
-            <label>
-                <input type="checkbox" id="soundInput">
-                ENABLE SOUND EFFECTS
-            </label>
-        </div>
-
-        <button class="action" onclick="saveSettings()">
-            SAVE SETTINGS
+<div id="phone-screen">
+    <div class="phone-panel">
+        <h2>PHONE CONNECTION</h2>
+        <p>DEVICE NOT CONNECTED</p>
+        <p>This is a demonstration interface.
+        No real phone connection has been established.</p>
+        <button class="action-button"
+            onclick="closePhone()">
+            RETURN
         </button>
-
-        <button class="action reset" onclick="resetSettings()">
-            RESET SETTINGS
-        </button>
-
-        <button class="action back" onclick="closeSettings()">
-            BACK TO MAIN MENU
-        </button>
-
     </div>
-</section>
+</div>
+
+<!-- PHANTOM VIRUS SIMULATION -->
+
+<div id="phantom-screen">
+
+    <div class="phantom-header">
+        <div class="phantom-tag">
+            FICTIONAL SIMULATION // SAFE MODE
+        </div>
+        <h2>PHANTOM.exe</h2>
+        <p>ADVANCED SYSTEM SIMULATOR</p>
+    </div>
+
+    <div id="phantom-terminal">
+        PHANTOM TERMINAL v1.0
+
+        Waiting for deployment...
+    </div>
+
+    <div class="progress-container">
+        <div id="phantom-progress"></div>
+    </div>
+
+    <div id="phantom-percent">0%</div>
+
+    <div class="phantom-controls">
+        <button onclick="deployPhantom()">
+            DEPLOY VIRUS
+        </button>
+
+        <button class="abort"
+            onclick="abortPhantom()">
+            ABORT
+        </button>
+
+        <button onclick="closePhantom()">
+            EXIT
+        </button>
+    </div>
+
+    <div class="phantom-disclaimer">
+        SIMULATION ONLY — NO FILES OR DEVICES ARE MODIFIED.
+    </div>
+
+</div>
 
 <script>
 
-// AUDIO
+/* BACKGROUND */
 
-let audioContext;
+function applyBackground(url) {
+    if (!url) return;
 
-function sound(frequency = 600) {
-    if (!localStorage.getItem("systemSound")) return;
+    const image = new Image();
 
-    try {
-        audioContext ??= new (
-            window.AudioContext || window.webkitAudioContext
-        )();
+    image.onload = function() {
+        document.body.style.backgroundImage =
+            "url('" + url.replace(/'/g, "%27") + "')";
+        localStorage.setItem("systemBackground", url);
+    };
 
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
+    image.onerror = function() {
+        alert("Unable to load this image. Check the URL.");
+    };
 
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
+    image.src = url;
+}
 
-        oscillator.frequency.value = frequency;
-        oscillator.type = "sine";
+function saveSettings() {
+    const url = document.getElementById("background-url").value.trim();
 
-        gain.gain.setValueAtTime(.08, audioContext.currentTime);
-        gain.gain.exponentialRampToValueAtTime(
-            .001, audioContext.currentTime + .12
-        );
+    if (!url.startsWith("https://") &&
+        !url.startsWith("http://")) {
+        alert("Please enter a valid image URL.");
+        return;
+    }
 
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+    applyBackground(url);
+}
 
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + .12);
-    } catch (e) {
-        console.log("Audio unavailable");
+function loadSettings() {
+    const saved = localStorage.getItem("systemBackground");
+
+    if (saved) {
+        document.getElementById("background-url").value = saved;
+        applyBackground(saved);
     }
 }
 
-// LOADING
+function resetBackground() {
+    localStorage.removeItem("systemBackground");
+    document.body.style.backgroundImage = "none";
+    document.getElementById("background-url").value = "";
+}
 
-window.addEventListener("load", () => {
-    loadSettings();
+function openSettings() {
+    document.getElementById("settings").style.display = "block";
+}
 
-    setTimeout(() => {
-        document.getElementById("loader").classList.add("hidden");
-    }, 1700);
-});
+function closeSettings() {
+    document.getElementById("settings").style.display = "none";
+}
 
-// MAIN BUTTONS
+/* LEAVE */
 
 function leave() {
-    document.body.innerHTML = "";
+    abortPhantom();
 
-    document.body.style.background = "#000000";
-    document.body.style.backgroundImage = "none";
+    document.getElementById("main-interface").remove();
+    document.getElementById("phone-screen").remove();
+    document.getElementById("phantom-screen").remove();
+
+    document.body.style.cssText =
+        "margin:0;min-height:100vh;background:#000 !important;";
+
+    document.documentElement.style.cssText =
+        "background:#000 !important;";
 
     document.title = "Closed";
 }
 
-function accessPhone() {
-    sound(850);
-    document.getElementById("status").textContent =
-        "PHONE ACCESS SIMULATION - NO DEVICE CONNECTED";
+/* PHONE SIMULATION */
+
+function openPhone() {
+    document.getElementById("phone-screen").style.display = "block";
 }
 
-// SETTINGS
-
-function openSettings() {
-    sound();
-    document.getElementById("settingsPage").style.display = "block";
+function closePhone() {
+    document.getElementById("phone-screen").style.display = "none";
 }
 
-function closeSettings() {
-    sound();
-    document.getElementById("settingsPage").style.display = "none";
+/* PHANTOM SIMULATION */
+
+let phantomTimer = null;
+let phantomStep = 0;
+
+const phantomMessages = [
+    "[PHANTOM] Initializing simulation...",
+    "[SYSTEM] Loading fictional modules...",
+    "[SCAN] Simulating system analysis...",
+    "[WARNING] Simulated threat detected!",
+    "[PHANTOM] Generating fictional file records...",
+    "[NETWORK] Simulating connection...",
+    "[CORE] Running visual corruption sequence...",
+    "[ALERT] Simulation reaching critical stage...",
+    "[PHANTOM] Deployment sequence complete.",
+    "[SYSTEM] No actual changes were made."
+];
+
+function openPhantom() {
+    document.getElementById("phantom-screen")
+        .classList.add("active");
+
+    deployPhantom();
 }
 
+function deployPhantom() {
+    clearInterval(phantomTimer);
 
-function applyBackground(url) {
-    return new Promise((resolve, reject) => {
-        if (!url) {
-            document.body.style.backgroundImage = "none";
-            resolve();
+    const terminal =
+        document.getElementById("phantom-terminal");
+
+    const progress =
+        document.getElementById("phantom-progress");
+
+    const percent =
+        document.getElementById("phantom-percent");
+
+    terminal.textContent = "PHANTOM TERMINAL v1.0\n\n";
+    progress.style.width = "0%";
+    percent.textContent = "0%";
+
+    phantomStep = 0;
+
+    phantomTimer = setInterval(function() {
+
+        if (phantomStep >= phantomMessages.length) {
+            clearInterval(phantomTimer);
+            phantomTimer = null;
             return;
         }
 
-        let parsed;
+        terminal.textContent +=
+            phantomMessages[phantomStep] + "\n";
 
-        try {
-            parsed = new URL(url);
-        } catch {
-            reject("Invalid image URL.");
-            return;
-        }
+        phantomStep++;
 
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-            reject("Only HTTP and HTTPS image links are accepted.");
-            return;
-        }
+        const value = Math.round(
+            phantomStep / phantomMessages.length * 100
+        );
 
-        const image = new Image();
+        progress.style.width = value + "%";
+        percent.textContent = value + "%";
 
-        image.onload = () => {
-            document.body.style.backgroundImage =
-                `url(${JSON.stringify(url)})`;
+        terminal.scrollTop = terminal.scrollHeight;
 
-            resolve();
-        };
-
-        image.onerror = () => {
-            reject("Image could not be loaded. Check your URL.");
-        };
-
-        image.src = url;
-    });
+    }, 1100);
 }
 
-async function saveSettings() {
-    const name =
-        document.getElementById("nameInput").value.trim();
+function abortPhantom() {
+    clearInterval(phantomTimer);
+    phantomTimer = null;
 
-    const background =
-        document.getElementById("backgroundInput").value.trim();
+    const terminal =
+        document.getElementById("phantom-terminal");
 
-    const enabled =
-        document.getElementById("soundInput").checked;
-
-    try {
-        await applyBackground(background);
-
-        localStorage.setItem(
-            "systemName", name || "SYSTEM ACCESS"
-        );
-
-        localStorage.setItem(
-            "systemBackground", background
-        );
-
-        localStorage.setItem(
-            "systemSound", enabled ? "true" : ""
-        );
-
-        loadSettings();
-
-        document.getElementById("status").textContent =
-            "SETTINGS SAVED SUCCESSFULLY";
-
-        closeSettings();
-        sound(750);
-
-    } catch (error) {
-        alert(error);
-        document.getElementById("status").textContent =
-            "BACKGROUND ERROR";
+    if (terminal) {
+        terminal.textContent +=
+            "\n[PHANTOM] Simulation aborted by user.\n";
     }
 }
 
-function loadSettings() {
-    const name =
-        localStorage.getItem("systemName") || "SYSTEM ACCESS";
+function closePhantom() {
+    abortPhantom();
 
-    const background =
-        localStorage.getItem("systemBackground") || "";
-
-    const enabled =
-        localStorage.getItem("systemSound") === "true";
-
-    document.getElementById("appTitle").textContent = name;
-    document.title = name;
-
-    document.getElementById("nameInput").value = name;
-    document.getElementById("backgroundInput").value = background;
-    document.getElementById("soundInput").checked = enabled;
-
-    applyBackground(background).catch(error => {
-        console.error(error);
-        document.getElementById("status").textContent =
-            "BACKGROUND COULD NOT LOAD";
-    });
+    document.getElementById("phantom-screen")
+        .classList.remove("active");
 }
 
+/* START */
 
-
-function applyBackground(url) {
-    return new Promise((resolve, reject) => {
-        if (!url) {
-            document.body.style.backgroundImage = "none";
-            resolve();
-            return;
-        }
-
-        let parsed;
-
-        try {
-            parsed = new URL(url);
-        } catch {
-            reject("Invalid image URL.");
-            return;
-        }
-
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-            reject("Only HTTP and HTTPS image links are accepted.");
-            return;
-        }
-
-        const image = new Image();
-
-        image.onload = () => {
-            document.body.style.backgroundImage =
-                `url(${JSON.stringify(url)})`;
-
-            resolve();
-        };
-
-        image.onerror = () => {
-            reject("Image could not be loaded. Check your URL.");
-        };
-
-        image.src = url;
-    });
-}
-
-async function saveSettings() {
-    const name =
-        document.getElementById("nameInput").value.trim();
-
-    const background =
-        document.getElementById("backgroundInput").value.trim();
-
-    const enabled =
-        document.getElementById("soundInput").checked;
-
-    try {
-        await applyBackground(background);
-
-        localStorage.setItem(
-            "systemName", name || "SYSTEM ACCESS"
-        );
-
-        localStorage.setItem(
-            "systemBackground", background
-        );
-
-        localStorage.setItem(
-            "systemSound", enabled ? "true" : ""
-        );
-
-        loadSettings();
-
-        document.getElementById("status").textContent =
-            "SETTINGS SAVED SUCCESSFULLY";
-
-        closeSettings();
-        sound(750);
-
-    } catch (error) {
-        alert(error);
-        document.getElementById("status").textContent =
-            "BACKGROUND ERROR";
-    }
-}
-
-function loadSettings() {
-    const name =
-        localStorage.getItem("systemName") || "SYSTEM ACCESS";
-
-    const background =
-        localStorage.getItem("systemBackground") || "";
-
-    const enabled =
-        localStorage.getItem("systemSound") === "true";
-
-    document.getElementById("appTitle").textContent = name;
-    document.title = name;
-
-    document.getElementById("nameInput").value = name;
-    document.getElementById("backgroundInput").value = background;
-    document.getElementById("soundInput").checked = enabled;
-
-    applyBackground(background).catch(error => {
-        console.error(error);
-        document.getElementById("status").textContent =
-            "BACKGROUND COULD NOT LOAD";
-    });
-}
-
-function resetSettings() {
-    if (!confirm("Reset all application settings?")) return;
-
-    localStorage.removeItem("systemName");
-    localStorage.removeItem("systemBackground");
-    localStorage.removeItem("systemSound");
-
-    loadSettings();
-
-    document.getElementById("status").textContent =
-        "SETTINGS RESET";
-
-    sound(400);
-}
+loadSettings();
 
 </script>
 
