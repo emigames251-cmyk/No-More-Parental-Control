@@ -408,45 +408,51 @@ h1 {
 
 <!-- PHANTOM VIRUS SIMULATION -->
 
+
+<!-- PHANTOM INTERFACE -->
+
 <div id="phantom-screen">
 
-    <div class="phantom-header">
-        <div class="phantom-tag">
-            FICTIONAL SIMULATION // SAFE MODE
-        </div>
-        <h2>PHANTOM.exe</h2>
-        <p>ADVANCED SYSTEM SIMULATOR</p>
+    <div class="phantom-top">
+        <span>PHANTOM.exe</span>
+        <span id="phantom-clock">00:00:00</span>
     </div>
 
-    <div id="phantom-terminal">
-        PHANTOM TERMINAL v1.0
-
-        Waiting for deployment...
+    <div class="phantom-warning">
+        SYSTEM FAILURE
     </div>
 
-    <div class="progress-container">
+    <h1 class="phantom-title">PHANTOM</h1>
+    <p class="phantom-subtitle">CORE SYSTEM // BUILD 09.7</p>
+
+    <div class="phantom-info">
+        <div>PROCESS STATUS <span id="p-status">INITIALIZING</span></div>
+        <div>CORE INTEGRITY <span id="p-integrity">100%</span></div>
+        <div>NETWORK STATUS <span id="p-network">CONNECTED</span></div>
+    </div>
+
+    <div class="phantom-terminal">
+        <div class="terminal-heading">CORE SYSTEM / TERMINAL</div>
+        <div id="phantom-terminal"></div>
+        <span class="terminal-cursor">_</span>
+    </div>
+
+    <div class="phantom-progress">
         <div id="phantom-progress"></div>
     </div>
 
     <div id="phantom-percent">0%</div>
 
+    <div id="phantom-final"></div>
+
     <div class="phantom-controls">
-        <button onclick="deployPhantom()">
-            DEPLOY VIRUS
-        </button>
-
-        <button class="abort"
-            onclick="abortPhantom()">
-            ABORT
-        </button>
-
-        <button onclick="closePhantom()">
-            EXIT
-        </button>
+        <button onclick="deployPhantom()">RESTART</button>
+        <button class="abort" onclick="abortPhantom()">ABORT</button>
+        <button onclick="closePhantom()">EXIT</button>
     </div>
 
-    <div class="phantom-disclaimer">
-        SIMULATION ONLY — NO FILES OR DEVICES ARE MODIFIED.
+    <div class="phantom-footer">
+        PHANTOM SYSTEMS // INTERNAL ACCESS
     </div>
 
 </div>
